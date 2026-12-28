@@ -77,11 +77,10 @@ QColor ColorLookup::remap(const QColor& color) const
 
     const int hue = color.hue();
     int index = 1;
-    
+
     // Find the color range that contains this hue
-    while (index < m_hueToSV.size()-1 && hue > m_hueToSV[index].hue()) {
+    while (index < m_hueToSV.size() - 1 && hue >= m_hueToSV[index].hue())
         ++index;
-    }
 
     const QColor& c1 = m_hueToSV[index-1];
     const QColor& c2 = m_hueToSV[index];
@@ -89,21 +88,18 @@ QColor ColorLookup::remap(const QColor& color) const
     int h1 = c1.hue();
     int h2 = c2.hue();
 
-    // Handle wrap-around case
-    if (hue <= h1) {
-        if (hue < h2) {
-            h2 -= 360;
-        }
-    } else if (hue > h1) {
+    if (h1 == h2)
+        return QColor::fromHsv(hue, c2.saturation(), c2.value());
+
+    // The range may go through 360 degrees
+    if (hue > h2)
         h2 += 360;
-    }
+    else if (hue < h1)
+        h1 -= 360;
 
-    // Calculate interpolation factor
-    double t = (hue - h1) / double(h2 - h1);
-
-    // Interpolate saturation and value
-    int s = c1.saturation() * (1.0-t) + c2.saturation() * t;
-    int v = c1.value() * (1.0-t) + c2.value() * t;
+    const double t = (hue - h1) / double(h2 - h1);
+    const int s = c1.saturation() * (1.0 - t) + c2.saturation() * t;
+    const int v = c1.value() * (1.0 - t) + c2.value() * t;
 
     return QColor::fromHsv(hue, s, v);
 }
