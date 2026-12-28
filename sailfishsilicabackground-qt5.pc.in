@@ -1,0 +1,11 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include/sailfishsilicabackground
+
+Name: sailfishsilicabackground-qt5
+Description: Sailfish Silica ambience background library
+Version: @VERSION_MAJOR@.@VERSION_MINOR@.@VERSION_PATCH@
+Requires: Qt5Core Qt5Gui
+Libs: -L${libdir} -lsailfishsilicabackground-qt5
+Cflags: -I${includedir}

@@ -38,7 +38,20 @@ set_target_properties(sailfishsilicabackground-qt5 PROPERTIES
     OUTPUT_NAME sailfishsilicabackground-qt5
 )
 
-# Install rules (optional)
+# Install rules
 install(TARGETS sailfishsilicabackground-qt5
     LIBRARY DESTINATION lib
+)
+
+install(FILES
+    colorlookup.h
+    gaussianblurcalculator.h
+    sailfishsilicabackground.h
+    DESTINATION include/sailfishsilicabackground
+)
+
+# Install pkg-config file
+configure_file(sailfishsilicabackground-qt5.pc.in sailfishsilicabackground-qt5.pc @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/sailfishsilicabackground-qt5.pc
+    DESTINATION lib/pkgconfig
 )
